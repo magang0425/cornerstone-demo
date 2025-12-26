@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Rendering - NII & DICOM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        #toolbar {
+            background: #2a2a2a;
+            padding: 15px;
+            border-bottom: 1px solid #444;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            background: #4a9eff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #357abd;
+        }
+
+        .btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        label.file-label {
+            padding: 8px 16px;
+            background: #4a9eff;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        label.file-label:hover {
+            background: #357abd;
+        }
+
+        select {
+            padding: 8px;
+            background: #3a3a3a;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        #viewports {
+            display: flex;
+            flex: 1;
+            gap: 10px;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .viewport-container {
+            flex: 1;
+            background: #000;
+            border: 1px solid #444;
+            border-radius: 4px;
+            position: relative;
+            min-width: 0;
+        }
+
+        .viewport-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 10;
+        }
+
+        .viewport {
+            width: 100%;
+            height: 100%;
+        }
+
+        #progress {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            border-radius: 8px;
+            display: none;
+            z-index: 1000;
+        }
+
+        #progress.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4a9eff;
+            transition: width 0.3s;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .separator {
+            width: 1px;
+            height: 30px;
+            background: #444;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="toolbar">
+            <div class="controls">
+                <label for="niftiFile" class="file-label">Load NII File</label>
+                <input type="file" id="niftiFile" accept=".nii,.nii.gz" />
+
+                <label for="dicomFiles" class="file-label">Load DICOM Files</label>
+                <input type="file" id="dicomFiles" accept=".dcm" multiple />
+
+                <label for="segmentationFile" class="file-label">Load Segmentation</label>
+                <input type="file" id="segmentationFile" accept=".nii,.nii.gz,.dcm" />
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="controls">
+                <button class="btn" id="convertToSurface">Convert to 3D Surface</button>
+                <button class="btn" id="toggleVisibility">Toggle Visibility</button>
+
+                <select id="segmentSelect">
+                    <option value="0">All Segments</option>
+                </select>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="controls">
+                <button class="btn" id="resetCamera">Reset Camera</button>
+                <button class="btn" id="clearAll">Clear All</button>
+            </div>
+        </div>
+
+        <div id="viewports">
+            <div class="viewport-container">
+                <div class="viewport-label">Axial View</div>
+                <div id="viewport1" class="viewport"></div>
+            </div>
+            <div class="viewport-container">
+                <div class="viewport-label">Sagittal View</div>
+                <div id="viewport2" class="viewport"></div>
+            </div>
+            <div class="viewport-container">
+                <div class="viewport-label">3D Volume Rendering</div>
+                <div id="viewport3" class="viewport"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="progress">
+        <div>Processing...</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div id="progressText" style="margin-top: 10px; font-size: 12px;">0%</div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

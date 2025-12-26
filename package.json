@@ -1,0 +1,30 @@
+{
+  "name": "cornerstone-vr-rendering",
+  "version": "1.0.0",
+  "description": "NII and DICOM VR rendering with Cornerstone3D",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/colors": "^7.0.2",
+    "@cornerstonejs/core": "^4.15.1",
+    "@cornerstonejs/dicom-image-loader": "^4.15.1",
+    "@cornerstonejs/nifti-volume-loader": "^4.15.1",
+    "@cornerstonejs/polymorphic-segmentation": "^4.15.1",
+    "@cornerstonejs/tools": "^4.15.1",
+    "@icr/polyseg-wasm": "^0.4.0",
+    "@vicons/carbon": "^0.12.0",
+    "@vicons/fa": "^0.12.0",
+    "@vicons/ionicons5": "^0.12.0",
+    "axios": "1.13.2",
+    "cropperjs": "^1.6.2",
+    "dayjs": "^1.11.19",
+    "dicom-parser": "^1.8.21"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
